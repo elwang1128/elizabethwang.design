@@ -447,14 +447,28 @@
       cursor.style.setProperty("--cy", ((b.top + b.height * 0.55 - p.top) / p.height) * 100 + "%");
     }
 
+    // On first load the feed is already in place (no fade); later loops
+    // scroll in and fade in
+    let first = true;
+
     async function loop(g) {
       while (g === gen) {
-        set(); // parked below, hidden
-        await sleep(700);
-        aim();
-        if (g !== gen) return;
-        set("is-in");
-        await sleep(1300);
+        if (first) {
+          first = false;
+          demo.classList.add("is-still");
+          set("is-in", "is-still");
+          void demo.offsetWidth;
+          set("is-in");
+          aim();
+          await sleep(900);
+        } else {
+          set(); // parked below, hidden
+          await sleep(700);
+          aim();
+          if (g !== gen) return;
+          set("is-in");
+          await sleep(1300);
+        }
         if (g !== gen) return;
         set("is-in", "is-pointing");
         await sleep(1300);

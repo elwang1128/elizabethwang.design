@@ -5612,3 +5612,8 @@ html:not(.story-js) .gaps-track {
 .cq-decisions li {
   align-content: start;
 }
+
+/* Homepage feed: placed with no animation (first load) */
+.cq-card-demo.is-still .cq-feed-col {
+  transition: none;
+}
