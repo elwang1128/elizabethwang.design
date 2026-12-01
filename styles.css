@@ -5559,3 +5559,56 @@ html:not(.story-js) .gaps-track {
   vertical-align: middle;
   fill: currentColor;
 }
+
+/* Copilot Q&A, Decisions: each choice as a short label and its reason */
+.cq-decisions {
+  display: grid;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cq-decisions li {
+  display: grid;
+  gap: 6px;
+  max-width: 560px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline, rgba(0, 0, 0, 0.16));
+}
+
+.cq-decisions h3,
+.cq-decisions p {
+  margin: 0;
+}
+
+.cq-decisions p {
+  font-size: var(--text-md);
+}
+
+/* Copilot Q&A: texts that swap (stage texts, question state captions) share
+   one spot sized to the longest, so the page below never jumps */
+.cq-stack {
+  display: grid;
+}
+
+.cq-stack > * {
+  grid-area: 1 / 1;
+}
+
+.cq-stack > [hidden] {
+  display: block !important;
+  visibility: hidden;
+}
+
+/* Decisions and Results: two short columns where there's room */
+@container (min-width: 480px) {
+  .cq-decisions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+  }
+}
+
+.cq-decisions li {
+  align-content: start;
+}

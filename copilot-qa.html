@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261130r" />
+    <link rel="stylesheet" href="styles.css?v=20261130u" />
     <script>
       // Theme before first paint. A saved choice (from clicking the circle) wins;
       // otherwise first-time visitors get dark mode when it is night in San Francisco.
@@ -108,8 +108,8 @@
             </dl>
           </div>
           <p class="case-desc">
-            Copilot Q&amp;A is part of the Teams Events App, Microsoft’s hub for
-            events in Teams. I designed Q&amp;A to carry through the whole event,
+            Copilot Q&amp;A shipped in 2026 as part of the Teams Events App,
+            Microsoft’s hub for events in Teams. I designed Q&amp;A to carry through the whole event,
             with Copilot built in so every question can get an answer, even when
             no presenter is there to give one.
           </p>
@@ -158,6 +158,7 @@
                 <figure class="case-shot cq-shot" data-cq="before during after moderation" aria-label="Copilot Q&amp;A at each stage of the event">
                   <img class="cq-fallback" src="assets/images/copilot-qa-feed-done.webp" alt="The Q&amp;A feed after the event, with Copilot's answers marked as best answers" />
                 </figure>
+                <div class="cq-stack">
                 <p class="stage-text" data-stage="0">
                   <span class="copilot-tag copilot-tag--people">Answered by presenters</span><br />
                   Attendees ask questions early, and presenters and organizers can
@@ -184,13 +185,50 @@
                   review until an organizer publishes or dismisses them. A thumbs
                   up or down sends feedback on each answer.
                 </p>
+                </div>
               </div>
             </div>
           </section>
 
-          <!-- 3. Every state of a question: pills pick the card (copilot.js) -->
+          <!-- 3. Decisions: how Copilot behaves, and why -->
+          <section class="story-section" aria-labelledby="decisions-title">
+            <p class="story-eyebrow">03&nbsp;&nbsp;Decisions</p>
+            <h2 class="story-headline" id="decisions-title">Making sure Copilot gets it right</h2>
+            <p class="story-body">
+              Copilot can reference Q&amp;A answers anywhere it shows up across
+              Microsoft, so every answer has to be right.
+            </p>
+            <ol class="cq-decisions" data-reveal>
+              <li>
+                <h3 class="story-label">Unsure? No answer</h3>
+                <p>If Copilot doesn’t know, it leaves the question unanswered.</p>
+              </li>
+              <li>
+                <h3 class="story-label">On topic only</h3>
+                <p>It skips questions that aren’t about the event.</p>
+              </li>
+              <li>
+                <h3 class="story-label">Live questions kept</h3>
+                <p>It posts questions asked live, with the answer from stage and a link to the exact moment in the video.</p>
+              </li>
+              <li>
+                <h3 class="story-label">Sources named</h3>
+                <p>Answers come from the transcript and name the presenter.</p>
+              </li>
+              <li>
+                <h3 class="story-label">Rated by people</h3>
+                <p>Thumbs up and down tell the team what’s working.</p>
+              </li>
+              <li>
+                <h3 class="story-label">Tested to break</h3>
+                <p>Bug sessions tested off-topic and repeat questions.</p>
+              </li>
+            </ol>
+          </section>
+
+          <!-- 4. Every state of a question: pills pick the card (copilot.js) -->
           <section class="story-section" aria-labelledby="states-title">
-            <p class="story-eyebrow">03&nbsp;&nbsp;Question states</p>
+            <p class="story-eyebrow">04&nbsp;&nbsp;Question states</p>
             <h2 class="story-headline" id="states-title">Every state of a question</h2>
             <p class="story-body">
               A question looks different depending on who asked it, who answered
@@ -229,6 +267,7 @@
                 <img src="assets/images/copilot-qa-card-answer-review.png?v=2" alt="Mona Kane's question about making products easier to use, with Copilot's answer waiting in review, with Publish and Dismiss" loading="lazy" />
                 <img src="assets/images/copilot-qa-card-copilot-review.png" alt="A question and answer from Copilot waiting in review together, with Publish and Dismiss" loading="lazy" />
               </figure>
+<div class="cq-stack">
               <p class="cq-variant-text" hidden>An attendee’s question, waiting for an answer. Upvotes and reactions show what people want answered most.</p>
               <p class="cq-variant-text" hidden>A presenter answers, and their reply is marked as the best answer.</p>
               <p class="cq-variant-text">Copilot answers from what the presenters said. It’s labeled as an AI agent, and its reply is marked as the best answer.</p>
@@ -236,18 +275,39 @@
               <p class="cq-variant-text" hidden>With moderation on, a question Copilot wrote waits in review. Organizers publish or dismiss it, and can rate it with a thumbs up or down.</p>
               <p class="cq-variant-text" hidden>Copilot’s answer to an attendee’s question waits in review under the question. Organizers publish or dismiss it before attendees see it.</p>
               <p class="cq-variant-text" hidden>A question and answer from Copilot, reviewed together before attendees see them.</p>
+              </div>
             </div>
           </section>
 
-          <!-- 4. Back to the Events App -->
+          <!-- 5. Back to the Events App -->
           <section class="story-section" aria-labelledby="bigger-title">
-            <p class="story-eyebrow">04&nbsp;&nbsp;The bigger picture</p>
+            <p class="story-eyebrow">05&nbsp;&nbsp;The bigger picture</p>
             <h2 class="story-headline" id="bigger-title">Part of the Teams Events App</h2>
             <p class="story-body">
               Copilot Q&amp;A lives on the event page of the Events app, which
               brings events from across Microsoft into one hub in Teams.
             </p>
             <a class="story-link" href="events-app.html">Read more about the Events app →</a>
+          </section>
+
+          <!-- 6. What we're watching: just shipped, so signals rather than results -->
+          <section class="story-section" aria-labelledby="watching-title">
+            <p class="story-eyebrow">06&nbsp;&nbsp;Results</p>
+            <h2 class="story-headline" id="watching-title">What we’re watching</h2>
+            <ol class="cq-decisions" data-reveal>
+              <li>
+                <h3 class="story-label">Publish vs. dismiss</h3>
+                <p>How often organizers publish Copilot’s answers instead of dismissing them.</p>
+              </li>
+              <li>
+                <h3 class="story-label">Thumbs up and feedback</h3>
+                <p>The thumbs-up rate, and what the feedback says.</p>
+              </li>
+              <li>
+                <h3 class="story-label">Answered after</h3>
+                <p>How many questions get answered after the event.</p>
+              </li>
+            </ol>
           </section>
         </section>
       </main>
