@@ -15,8 +15,9 @@
   const READ_MS = 2200;
 
   // A callout at stage pixel (x, y), in a scene of size W × H
+  const SPARK = '<span class="callout-spark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 1.5c.4 2.6 1.9 4.1 4.5 4.5-2.6.4-4.1 1.9-4.5 4.5C5.6 7.9 4.1 6.4 1.5 6 4.1 5.6 5.6 4.1 6 1.5zM12 9c.2 1.4 1 2.2 2.5 2.5-1.4.2-2.3 1-2.5 2.5-.2-1.4-1-2.3-2.5-2.5C11 11.2 11.8 10.4 12 9z"/></svg></span>';
   const note = (group, x, y, side, len, label, W, H) =>
-    `<span class="callout callout--${side}" data-group="${group}" style="--x: ${((x / W) * 100).toFixed(2)}%; --y: ${((y / H) * 100).toFixed(2)}%; --len: ${len}"><span class="callout-line"></span><span class="callout-label">${label}</span></span>`;
+    `<span class="callout callout--${side}" data-group="${group}" style="--x: ${((x / W) * 100).toFixed(2)}%; --y: ${((y / H) * 100).toFixed(2)}%; --len: ${len}"><span class="callout-line"></span><span class="callout-label">${label.replace("✦ ", SPARK)}</span></span>`;
 
   // The Teams window around the Q&A feed (its middle is see-through), with
   // the feed screens set in it. Feed screens are scaled so their cards are
@@ -123,7 +124,7 @@
         ["click"],
         ["show", "feed"],
         ["hideCursor"],
-        ["wait", 700],
+        ["wait", 1200],
         ["callouts", "answering"],
         ["show", "done"],
         ["wait", 500],
@@ -180,7 +181,7 @@
       const s = SCENES[name];
       const el = document.createElement("div");
       el.className = "cq-scene";
-      el.hidden = i !== 0;
+      if (i === 0) el.classList.add("is-active");
       el.setAttribute("role", "img");
       el.setAttribute("aria-label", s.label);
       el.innerHTML =
@@ -212,6 +213,8 @@
     let gen = 0; // bumps on every stop/start so old runs quit
 
     function reset(sc) {
+      // Everything snaps back with no animation
+      sc.el.classList.add("is-resetting");
       sc.el.querySelectorAll(".is-on").forEach((el) => {
         el.style.setProperty("--delay", "0ms");
         el.classList.remove("is-on");
@@ -226,6 +229,21 @@
       if (video) video.pause();
       const t = sc.el.querySelector(".cq-transcript");
       if (t) t.innerHTML = "";
+      void sc.el.offsetWidth;
+      sc.el.classList.remove("is-resetting");
+    }
+
+    // Scenes change like the Events App reels: the one on screen slides out
+    // to the left as the next slides in from the right
+    const SLIDE_MS = 1000;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let leaveTimer = 0;
+
+    function park(sc) {
+      sc.el.classList.add("is-parked");
+      sc.el.classList.remove("is-active", "is-leaving");
+      void sc.el.offsetWidth;
+      sc.el.classList.remove("is-parked");
     }
 
     // The transcript writes itself, a word at a time, while the scene runs
@@ -307,10 +325,31 @@
 
     function show(i) {
       gen++;
-      scenes.forEach((sc, k) => {
+      const g = gen;
+      const from = scenes[index];
+      const to = scenes[i];
+      const slide = i !== index && inView && !reduce.matches;
+      clearTimeout(leaveTimer);
+      scenes.forEach((sc) => {
+        if (sc === to || (slide && sc === from)) return;
         reset(sc);
-        sc.el.hidden = k !== i;
+        park(sc);
       });
+      reset(to);
+      if (slide) {
+        park(to); // ready on the right, then both move
+        from.el.classList.remove("is-active");
+        from.el.classList.add("is-leaving");
+        to.el.classList.add("is-active");
+        leaveTimer = setTimeout(() => {
+          reset(from);
+          park(from);
+        }, SLIDE_MS);
+      } else {
+        to.el.classList.add("is-parked", "is-active");
+        void to.el.offsetWidth;
+        to.el.classList.remove("is-parked");
+      }
       index = i;
       steps.forEach((li, k) => {
         li.classList.toggle("is-current", k === i);
@@ -319,11 +358,7 @@
         else b.removeAttribute("aria-current");
       });
       texts.forEach((t) => (t.hidden = Number(t.dataset.stage) !== i));
-      if (inView) {
-        const g = gen;
-        // Let the reset land before anything animates again
-        requestAnimationFrame(() => requestAnimationFrame(() => play(scenes[i], g)));
-      }
+      if (inView) setTimeout(() => g === gen && play(to, g), slide ? SLIDE_MS : 60);
     }
 
     steps.forEach((li, i) => li.querySelector("button").addEventListener("click", () => show(i)));

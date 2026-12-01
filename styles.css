@@ -4665,8 +4665,46 @@ html:not(.story-js) .gaps-track {
   justify-content: center;
 }
 
-.cq-scene[hidden] {
-  display: none;
+/* Scenes slide like the Events App reels: in from the right, out to the
+   left (copilot.js) */
+.cq-scene {
+  transform: translateX(100%);
+  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.cq-scene.is-active {
+  transform: none;
+}
+
+.cq-scene.is-leaving {
+  transform: translateX(-100%);
+}
+
+.cq-scene.is-parked,
+.is-resetting,
+.is-resetting * {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* After: Open for Q&A slides the Q&A feed in over the event page, which
+   slides away to the left */
+.cq-stage > .cq-base {
+  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.cq-stage > div.cq-layer[data-el="feed"] {
+  opacity: 1;
+  transform: translateX(100%);
+  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.cq-stage > div.cq-layer[data-el="feed"].is-on {
+  transform: none;
+}
+
+.cq-stage:has(> [data-el="feed"].is-on) > .cq-base {
+  transform: translateX(-100%);
 }
 
 .cq-frame {
@@ -5135,7 +5173,7 @@ html:not(.story-js) .gaps-track {
 }
 
 .cq-post--main .cq-head-end .cq-more,
-.is-published .cq-post--main .cq-head-end .cq-chip--tag {
+.is-published .cq-post--main .cq-head-end .cq-tag {
   opacity: 0;
 }
 
@@ -5503,4 +5541,21 @@ html:not(.story-js) .gaps-track {
 
 .case-meta-link:hover {
   text-decoration: none;
+}
+
+/* The Question badge is the real Teams pill */
+.cq-post .cq-tag {
+  display: block;
+  height: 2.5cqw;
+  width: auto;
+}
+
+/* The AI sparkle at the start of a callout: big enough to read as AI */
+.callout-spark svg {
+  display: inline-block;
+  width: 1.45em;
+  height: 1.45em;
+  margin: -0.3em 0.35em -0.3em -0.1em;
+  vertical-align: middle;
+  fill: currentColor;
 }
