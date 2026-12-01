@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261125c" />
+    <link rel="stylesheet" href="styles.css?v=20261130o" />
     <script>
       // Theme before first paint. A saved choice (from clicking the circle) wins;
       // otherwise first-time visitors get dark mode when it is night in San Francisco.
@@ -43,6 +43,7 @@
           <button class="nav-button" type="button" aria-expanded="false" aria-controls="projects-menu">Projects</button>
           <img class="rule" src="assets/icons/rule.svg" alt="" />
           <div id="projects-menu" class="dropdown-menu">
+            <a class="split-target" href="copilot-qa.html">Copilot Q&amp;A</a>
             <a class="split-target" href="events-app.html">Teams Events App</a>
             <a class="split-target" href="bell-plus.html">bell.plus</a>
             <a class="split-target" href="teams-qa.html">Teams Q&amp;A + Engage Events</a>
@@ -127,7 +128,10 @@
               <video disablepictureinpicture disableremoteplayback src="assets/images/events-app-attendee.mp4" muted playsinline preload="auto" aria-label="Before the event: an attendee scrolls the Spring Kickoff event page, with details, Register, and presenters"></video>
             </div>
             <div class="hero-slide" data-hold="4500">
-              <img src="assets/images/events-app-during.webp?v=20261116s" alt="During the event: the live Spring Kickoff keynote in Teams, with the Q&amp;A panel open beside the stage" />
+              <div class="reel-media">
+                <img src="assets/images/events-app-during.webp?v=20261116s" alt="During the event: the live Spring Kickoff keynote in Teams, with the Q&amp;A panel open beside the stage" />
+                <video class="live-overlay" src="assets/images/copilot-qa-conference.mp4" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" style="position: absolute; left: 0.4%; top: 18.93%; width: 74.1%; height: 73.51%; object-fit: cover"></video>
+              </div>
             </div>
             <div class="hero-slide">
               <video disablepictureinpicture disableremoteplayback src="assets/images/events-app-post-event.mp4" muted playsinline preload="auto" aria-label="After the event: the event page shows the recording, an event summary, and Open for Q&amp;A"></video>
@@ -265,7 +269,7 @@
           </section>
 
           <!-- 3. The event page -->
-          <section class="story-section" aria-labelledby="page-title">
+          <section class="story-section tabs-top" aria-labelledby="page-title">
             <p class="story-eyebrow">03&nbsp;&nbsp;The event page</p>
             <h2 class="story-headline" id="page-title">One page for the whole event</h2>
             <p class="story-body">
@@ -277,6 +281,17 @@
 
             <!-- Two views of the event page, switched by the tabs below
                  (story.js). The organizer panel is a placeholder for now. -->
+            <div class="story-columns role-tabs" role="tablist" aria-label="Event page views">
+              <button class="role-tab" type="button" role="tab" id="tab-attendees" aria-selected="true" aria-controls="panel-attendees">
+                <span class="story-label">For attendees</span>
+                <span class="role-tab-text">Event details, registration, recommended events, presenters, Q&amp;A answered by Copilot, the live event, and the recording and recap afterward.</span>
+              </button>
+              <button class="role-tab" type="button" role="tab" id="tab-organizers" aria-selected="false" aria-controls="panel-organizers" tabindex="-1">
+                <span class="story-label">For organizers</span>
+                <span class="role-tab-text">Branding, registration and attendee tracking, presenter and co-organizer management, and Q&amp;A moderation, with Copilot ready to answer.</span>
+              </button>
+            </div>
+
             <div class="role-panels">
               <div id="panel-attendees" role="tabpanel" aria-labelledby="tab-attendees">
               <!-- Attendee reel (story.js): the same three moments, with callouts
@@ -301,6 +316,7 @@
                 <div class="hero-slide">
                   <div class="reel-media">
                     <img src="assets/images/events-app-during.webp?v=20261116s" alt="During the event: the live keynote in Teams, with the Q&amp;A panel beside the stage" loading="lazy" />
+                    <video class="live-overlay" src="assets/images/copilot-qa-conference.mp4" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" style="position: absolute; left: 0.4%; top: 18.93%; width: 74.1%; height: 73.51%; object-fit: cover"></video>
                   <span class="callout callout--right" style="--x: 51.5%; --y: 46.2%; --len: 12"><span class="callout-line"></span><span class="callout-label">The live event</span></span>
                   <span class="callout callout--left" style="--x: 76.1%; --y: 23.8%; --len: 9"><span class="callout-line"></span><span class="callout-label">Live Q&amp;A</span></span>
                   <span class="callout callout--left" data-step="2" style="--x: 76.1%; --y: 45%; --len: 9"><span class="callout-line"></span><span class="callout-label">Same feed as the event page</span></span>
@@ -360,6 +376,7 @@
                   <div class="hero-slide">
                     <div class="reel-media">
                       <img src="assets/images/events-app-during-organizer.webp?v=20261116s" alt="During the event: the organizer's live view, with controls for what's on screen and Q&amp;A moderation tabs" loading="lazy" />
+                      <video class="live-overlay" src="assets/images/copilot-qa-conference.mp4" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" style="position: absolute; left: 17.5%; top: 27.29%; width: 57%; height: 56.71%; object-fit: cover"></video>
                     <span class="callout callout--right" style="--x: 15.2%; --y: 15.2%; --len: 10"><span class="callout-line"></span><span class="callout-label">Stage controls</span></span>
                     <span class="callout callout--left" style="--x: 77.3%; --y: 21.6%; --len: 10"><span class="callout-line"></span><span class="callout-label">Q&amp;A moderation</span></span>
                     <span class="callout callout--left" data-step="2" style="--x: 76.1%; --y: 50%; --len: 10"><span class="callout-line"></span><span class="callout-label">Same feed as the event page</span></span>
@@ -379,16 +396,6 @@
               </div>
             </div>
 
-            <div class="story-columns role-tabs" role="tablist" aria-label="Event page views">
-              <button class="role-tab" type="button" role="tab" id="tab-attendees" aria-selected="true" aria-controls="panel-attendees">
-                <span class="story-label">For attendees</span>
-                <span class="role-tab-text">Event details, registration, recommended events, presenters, Q&amp;A answered by Copilot, the live event, and the recording and recap afterward.</span>
-              </button>
-              <button class="role-tab" type="button" role="tab" id="tab-organizers" aria-selected="false" aria-controls="panel-organizers" tabindex="-1">
-                <span class="story-label">For organizers</span>
-                <span class="role-tab-text">Branding, registration and attendee tracking, presenter and co-organizer management, and Q&amp;A moderation, with Copilot ready to answer.</span>
-              </button>
-            </div>
           </section>
 
           <!-- 4. Draft mode and branding: a looping draft → preview → branding →
@@ -474,8 +481,8 @@
             </p>
           </section>
 
-          <!-- 5. Q&A across the event: three stages that reveal in turn, each
-               with the Q&A post as it looks at that stage -->
+          <!-- 5. Q&A with Copilot: a short summary that links to its own
+               case study (copilot-qa.html) -->
           <section class="story-section" aria-labelledby="qa-title">
             <p class="story-eyebrow">05&nbsp;&nbsp;Q&amp;A with Copilot</p>
             <h2 class="story-headline" id="qa-title">Q&amp;A that doesn’t end when the event does</h2>
@@ -485,43 +492,7 @@
               whole event, with Copilot built in so every question can get an
               answer, even when no presenter is there to give one.
             </p>
-            <p class="story-body">
-              Copilot’s answers still come from the presenters. During and after
-              the event, it answers from the live event transcript, so every
-              answer reflects what was actually said on stage.
-            </p>
-
-            <ol class="qa-stages">
-              <li class="qa-stage" data-reveal>
-                <div class="qa-text">
-                  <h3 class="story-label">Before <span class="copilot-tag copilot-tag--people">Answered by presenters</span></h3>
-                  <p>Attendees ask questions early, and presenters and organizers can answer them ahead of time.</p>
-                </div>
-                <img class="qa-shot" src="assets/images/events-app-qa-before.png" alt="A question from Mona Kane about making products easier to use, with a best answer from presenter Daniel Folk" loading="lazy" />
-              </li>
-              <li class="qa-stage" data-reveal>
-                <div class="qa-text">
-                  <h3 class="story-label">During <span class="copilot-tag"><span aria-hidden="true">✦ </span>Answered by Copilot</span></h3>
-                  <p>
-                    During the event, people ask and expect answers in the moment.
-                    Copilot posts questions on its own and answers them as the
-                    event goes, so the feed keeps up with what’s happening on stage.
-                  </p>
-                </div>
-                <img class="qa-shot" src="assets/images/events-app-qa-during.png" alt="A question posted by Copilot about sharing customer feedback with product teams, with Copilot's best answer drawn from what Maya and Daniel said" loading="lazy" />
-              </li>
-              <li class="qa-stage" data-reveal>
-                <div class="qa-text">
-                  <h3 class="story-label">After <span class="copilot-tag"><span aria-hidden="true">✦ </span>Answered by Copilot</span></h3>
-                  <p>
-                    Once the event ends, Copilot answers open questions using the
-                    event transcript, including questions asked after the event is
-                    over.
-                  </p>
-                </div>
-                <img class="qa-shot" src="assets/images/events-app-qa-after.png" alt="A question from Mona Kane about early access for retail teams, with Copilot's best answer from the event transcript" loading="lazy" />
-              </li>
-            </ol>
+            <a class="story-link" href="copilot-qa.html">See the full Copilot Q&amp;A case study →</a>
           </section>
 
           <!-- 6. Impact -->
@@ -595,6 +566,6 @@
     </div>
     <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
     <script src="main.js?v=20261119c"></script>
-    <script src="story.js?v=20261125b"></script>
+    <script src="story.js?v=20261130a"></script>
   </body>
 </html>

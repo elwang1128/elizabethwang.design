@@ -177,7 +177,22 @@
     let after = null; // what to do when a hold or slide finishes
     let stops = [];
 
-    const videoOf = (slide) => slide.querySelector("video");
+    // The slide's own recording (not a live-event clip laid over a still)
+    const videoOf = (slide) => slide.querySelector("video:not(.live-overlay)");
+
+    // Live-event clips over a still (.live-overlay) loop only while their
+    // slide is on screen
+    function syncLive() {
+      slides.forEach((slide, k) => {
+        slide.querySelectorAll(".live-overlay").forEach((v) => {
+          if (visible && k === index) {
+            v.preload = "auto";
+            const p = v.play();
+            if (p) p.catch(() => {});
+          } else v.pause();
+        });
+      });
+    }
 
     // Show callouts one after another. A popover (.reel-pop) opens first
     // and its own callouts draw out once it is up. Returns how long to hold.
@@ -250,6 +265,7 @@
       if (fromVideo) fromVideo.pause();
       index = (index + 1) % slides.length;
       reel.dispatchEvent(new CustomEvent("reel:change", { detail: { index } }));
+      syncLive();
       const to = slides[index];
       const toVideo = videoOf(to);
       if (toVideo) {
@@ -327,6 +343,7 @@
       });
       index = i;
       slides[i].classList.add("is-active");
+      syncLive();
       reel.dispatchEvent(new CustomEvent("reel:change", { detail: { index } }));
       started = true;
       phase = "slide";
@@ -340,6 +357,7 @@
     new IntersectionObserver((entries) => {
       visible = entries.some((e) => e.isIntersecting);
       const video = videoOf(slides[index]);
+      syncLive();
       if (visible) {
         if (!started) {
           started = true;

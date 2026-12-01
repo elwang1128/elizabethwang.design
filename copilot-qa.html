@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <title>Copilot Q&amp;A — Elizabeth Wang</title>
+    <meta name="description" content="Copilot Q&amp;A by Elizabeth Wang, lead product designer: Q&amp;A that carries through every event in the Teams Events App, with Copilot answering from what presenters said." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=20261130o" />
+    <script>
+      // Theme before first paint. A saved choice (from clicking the circle) wins;
+      // otherwise first-time visitors get dark mode when it is night in San Francisco.
+      (function () {
+        var NIGHT_START = 18; // 6 PM
+        var NIGHT_END = 6; // 6 AM
+        var theme = null;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch (e) {}
+        if (theme !== "dark" && theme !== "light") {
+          var hour = Number(
+            new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", hourCycle: "h23" }).format(new Date())
+          );
+          theme = hour >= NIGHT_START || hour < NIGHT_END ? "dark" : "light";
+        }
+        if (theme === "dark") document.documentElement.dataset.theme = "dark";
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="page-case">
+      <header class="site-header">
+        <nav class="nav-item">
+          <a href="index.html">Elizabeth Wang</a>
+          <img class="rule" src="assets/icons/rule.svg" alt="" />
+        </nav>
+        <div class="nav-item nav-dropdown">
+          <button class="nav-button" type="button" aria-expanded="false" aria-controls="projects-menu">Projects</button>
+          <img class="rule" src="assets/icons/rule.svg" alt="" />
+          <div id="projects-menu" class="dropdown-menu">
+            <a class="split-target" href="copilot-qa.html">Copilot Q&amp;A</a>
+            <a class="split-target" href="events-app.html">Teams Events App</a>
+            <a class="split-target" href="bell-plus.html">bell.plus</a>
+            <a class="split-target" href="teams-qa.html">Teams Q&amp;A + Engage Events</a>
+            <a class="split-target" href="emoji-motion.html">Emoji Motion Design</a>
+            <a class="split-target" href="play.html" data-transition>Play</a>
+          </div>
+        </div>
+        <div class="nav-item nav-dropdown">
+          <button class="nav-button" type="button" aria-expanded="false" aria-controls="contact-menu">Contact</button>
+          <img class="rule" src="assets/icons/rule.svg" alt="" />
+          <div id="contact-menu" class="dropdown-menu">
+            <button class="copy-email" type="button" data-email="wange1128@gmail.com" aria-label="Copy email address">
+              <span class="copy-label copy-label--default split-target">Email</span>
+              <span class="copy-label copy-label--done" aria-hidden="true">Copied email</span>
+            </button>
+            <a class="split-target" href="https://www.linkedin.com/in/elizabeth-wang-design/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+        <div class="nav-item nav-about">
+          <a href="about.html">About</a>
+          <img class="rule" src="assets/icons/rule.svg" alt="" />
+        </div>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">[MENU]</button>
+      </header>
+
+      <nav id="mobile-menu" class="mobile-menu" aria-label="Menu" hidden>
+        <div class="nav-item">
+          <a href="index.html#projects">Projects</a>
+          <img class="rule" src="assets/icons/rule.svg" alt="" />
+        </div>
+        <div class="nav-item">
+          <button class="copy-email" type="button" data-email="wange1128@gmail.com" aria-label="Copy email address">
+            <span class="copy-label copy-label--default split-target">Email</span>
+            <span class="copy-label copy-label--done" aria-hidden="true">Copied email</span>
+          </button>
+          <img class="rule" src="assets/icons/rule.svg" alt="" />
+        </div>
+        <div class="nav-item">
+          <a href="about.html">About</a>
+          <img class="rule" src="assets/icons/rule.svg" alt="" />
+        </div>
+      </nav>
+
+      <main class="case">
+        <!-- Left: stays put while the work on the right scrolls -->
+        <section class="case-info">
+          <div class="case-top">
+            <h1 class="case-title">Copilot Q&amp;A</h1>
+            <dl class="case-meta">
+              <div>
+                <dt class="sr-only">Company</dt>
+                <dd class="case-client">Microsoft</dd>
+                <dt class="sr-only">Role</dt>
+                <dd class="mono">Lead product designer</dd>
+              </div>
+              <div class="mono">
+                <dt class="sr-only">Year</dt>
+                <dd>2026</dd>
+                <dt class="sr-only">Product</dt>
+                <dd>Part of <a class="case-meta-link" href="events-app.html">Teams Events App</a></dd>
+              </div>
+            </dl>
+          </div>
+          <p class="case-desc">
+            Copilot Q&amp;A is part of the Teams Events App, Microsoft’s hub for
+            events in Teams. I designed Q&amp;A to carry through the whole event,
+            with Copilot built in so every question can get an answer, even when
+            no presenter is there to give one.
+          </p>
+        </section>
+
+        <!-- Right: the case study. The scenes are driven by copilot.js, the
+             rest of the motion by story.js. -->
+        <section class="case-work story" aria-label="Case study">
+          <!-- Hero (copilot.js): the same scenes as section 02, without
+               callouts, one after another. Opens larger on wide screens. -->
+          <figure class="case-shot cq-shot hero-reel--top" data-cq="before during after moderation" data-cq-quiet aria-label="Copilot Q&amp;A before, during, and after an event">
+            <img class="cq-fallback" src="assets/images/copilot-qa-feed-done.webp" alt="The Q&amp;A feed after the event, with Copilot's answers marked as best answers" />
+          </figure>
+
+          <!-- 1. The problem -->
+          <section class="story-section" aria-labelledby="problem-title">
+            <p class="story-eyebrow">01&nbsp;&nbsp;The problem</p>
+            <h2 class="story-headline" id="problem-title">Questions got left behind</h2>
+            <p class="story-body">
+              Before, Q&amp;A only existed during the live event. Questions that
+              didn’t get answered were lost, and once the event ended, there was
+              nowhere left to ask. Even questions that were asked and answered
+              live got lost, since those answers were never written down in
+              Q&amp;A.
+            </p>
+          </section>
+
+          <!-- 2. Before, during, after: scripted scenes with stage pills -->
+          <section class="story-section" aria-labelledby="stages-title">
+            <p class="story-eyebrow">02&nbsp;&nbsp;Before, during, after</p>
+            <h2 class="story-headline" id="stages-title">Q&amp;A that doesn’t end when the event does</h2>
+            <p class="story-body">
+              Copilot’s answers still come from the presenters. During and after
+              the event, it answers from the live event transcript, so every
+              answer reflects what was actually said on stage.
+            </p>
+
+            <div class="lifecycle" data-cq-box data-reveal>
+              <div class="role-panels">
+                <ol class="draft-steps cq-steps" aria-label="Event stages: choose one to see it">
+                  <li class="is-current"><button type="button" aria-current="step">Before</button></li>
+                  <li><button type="button">During</button></li>
+                  <li><button type="button">After</button></li>
+                  <li><button type="button">Moderation</button></li>
+                </ol>
+                <figure class="case-shot cq-shot" data-cq="before during after moderation" aria-label="Copilot Q&amp;A at each stage of the event">
+                  <img class="cq-fallback" src="assets/images/copilot-qa-feed-done.webp" alt="The Q&amp;A feed after the event, with Copilot's answers marked as best answers" />
+                </figure>
+                <p class="stage-text" data-stage="0">
+                  <span class="copilot-tag copilot-tag--people">Answered by presenters</span><br />
+                  Attendees ask questions early, and presenters and organizers can
+                  answer them ahead of time. Organizers turn Copilot on from the
+                  Q&amp;A feed with the sparkle button, and can choose to review
+                  its answers before anyone sees them.
+                </p>
+                <p class="stage-text" data-stage="1" hidden>
+                  <span class="copilot-tag"><span aria-hidden="true">✦ </span>Answered by Copilot</span><br />
+                  During the event, people ask and expect answers in the moment.
+                  Copilot follows the live transcript, posts questions on its own,
+                  and answers them as the event goes, so the feed keeps up with
+                  what’s happening on stage.
+                </p>
+                <p class="stage-text" data-stage="2" hidden>
+                  <span class="copilot-tag"><span aria-hidden="true">✦ </span>Answered by Copilot</span><br />
+                  Open for Q&amp;A takes everyone from the event page to a
+                  dedicated Q&amp;A feed. Once the event ends, Copilot answers open
+                  questions using the event transcript, including questions asked
+                  after the event is over.
+                </p>
+                <p class="stage-text" data-stage="3" hidden>
+                  With moderation on, Copilot’s questions and answers wait in
+                  review until an organizer publishes or dismisses them. A thumbs
+                  up or down sends feedback on each answer.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Every state of a question: pills pick the card (copilot.js) -->
+          <section class="story-section" aria-labelledby="states-title">
+            <p class="story-eyebrow">03&nbsp;&nbsp;Question states</p>
+            <h2 class="story-headline" id="states-title">Every state of a question</h2>
+            <p class="story-body">
+              A question looks different depending on who asked it, who answered
+              it, and whether moderation is on. Choose a state to see it.
+            </p>
+
+            <div class="cq-variants" data-cq-variants data-reveal>
+              <!-- Two views (tabs), each with its own states (pills) -->
+              <div class="story-columns role-tabs cq-variant-tabs" role="tablist" aria-label="Question views">
+                <button class="role-tab" type="button" role="tab" aria-selected="true" data-view="published" aria-controls="cq-published">
+                  <span class="story-label">Published</span>
+                  <span class="role-tab-text">What everyone sees in the feed.</span>
+                </button>
+                <button class="role-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-view="review" aria-controls="cq-review">
+                  <span class="story-label">In review</span>
+                  <span class="role-tab-text">What organizers see with moderation on.</span>
+                </button>
+              </div>
+              <div class="cq-variant-group view-pills" id="cq-published" role="tabpanel" data-view="published" aria-label="Published states">
+                <button type="button" data-variant="2" aria-pressed="true">Copilot’s answer</button>
+                <button type="button" data-variant="3" aria-pressed="false">Copilot’s question</button>
+                <button type="button" data-variant="0" aria-pressed="false">Open question</button>
+                <button type="button" data-variant="1" aria-pressed="false">Presenter’s answer</button>
+              </div>
+              <div class="cq-variant-group view-pills" id="cq-review" role="tabpanel" data-view="review" aria-label="In review states" hidden>
+                <button type="button" data-variant="4" aria-pressed="false">Copilot’s question</button>
+                <button type="button" data-variant="5" aria-pressed="false">Copilot’s answer</button>
+                <button type="button" data-variant="6" aria-pressed="false">Question and answer</button>
+              </div>
+              <figure class="case-shot cq-variant-shot" aria-live="polite">
+                <img src="assets/images/copilot-qa-card-open.png" alt="An open question from Mona Kane about early access for retail teams, with 39 upvotes and no answer yet" loading="lazy" />
+                <img src="assets/images/copilot-qa-card-presenter.png" alt="Mona Kane's question about making products easier to use, with presenter Daniel Folk's reply marked as the best answer" loading="lazy" />
+                <img class="is-on" src="assets/images/copilot-qa-card-copilot-answer.png" alt="Mona Kane's question about early access, with Copilot's reply, labeled AI agent, marked as the best answer" loading="lazy" />
+                <img src="assets/images/copilot-qa-card-copilot-best.png" alt="A question posted by Copilot about sharing customer feedback with product teams, with Copilot's answer marked as the best answer" loading="lazy" />
+                <img src="assets/images/copilot-qa-card-copilot-question.png" alt="A question written by Copilot waiting in review, with Publish and Dismiss buttons and thumbs up and down" loading="lazy" />
+                <img src="assets/images/copilot-qa-card-answer-review.png?v=2" alt="Mona Kane's question about making products easier to use, with Copilot's answer waiting in review, with Publish and Dismiss" loading="lazy" />
+                <img src="assets/images/copilot-qa-card-copilot-review.png" alt="A question and answer from Copilot waiting in review together, with Publish and Dismiss" loading="lazy" />
+              </figure>
+              <p class="cq-variant-text" hidden>An attendee’s question, waiting for an answer. Upvotes and reactions show what people want answered most.</p>
+              <p class="cq-variant-text" hidden>A presenter answers, and their reply is marked as the best answer.</p>
+              <p class="cq-variant-text">Copilot answers from what the presenters said. It’s labeled as an AI agent, and its reply is marked as the best answer.</p>
+              <p class="cq-variant-text" hidden>Copilot posts a question on its own and answers it, so the feed covers what’s happening on stage.</p>
+              <p class="cq-variant-text" hidden>With moderation on, a question Copilot wrote waits in review. Organizers publish or dismiss it, and can rate it with a thumbs up or down.</p>
+              <p class="cq-variant-text" hidden>Copilot’s answer to an attendee’s question waits in review under the question. Organizers publish or dismiss it before attendees see it.</p>
+              <p class="cq-variant-text" hidden>A question and answer from Copilot, reviewed together before attendees see them.</p>
+            </div>
+          </section>
+
+          <!-- 4. Back to the Events App -->
+          <section class="story-section" aria-labelledby="bigger-title">
+            <p class="story-eyebrow">04&nbsp;&nbsp;The bigger picture</p>
+            <h2 class="story-headline" id="bigger-title">Part of the Teams Events App</h2>
+            <p class="story-body">
+              Copilot Q&amp;A lives on the event page of the Events app, which
+              brings events from across Microsoft into one hub in Teams.
+            </p>
+            <a class="story-link" href="events-app.html">Read more about the Events app →</a>
+          </section>
+        </section>
+      </main>
+    </div>
+    <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+    <script src="main.js?v=20261119c"></script>
+    <script src="story.js?v=20261130a"></script>
+    <script src="copilot.js?v=6"></script>
+  </body>
+</html>

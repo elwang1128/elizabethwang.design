@@ -4642,3 +4642,865 @@ html:not(.story-js) .gaps-track {
   }
 }
 
+
+/* ---------- Copilot Q&A (copilot-qa.html, copilot.js) ----------
+   Scripted scenes built from the real screens: each stage is laid out at
+   the screens' own pixel size and scaled (copilot.js) to fit its frame. */
+.cq-shot {
+  position: relative;
+  overflow: hidden;
+}
+
+.cq-shot--tile {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+.cq-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cq-scene[hidden] {
+  display: none;
+}
+
+.cq-frame {
+  position: relative;
+  flex: none;
+}
+
+.cq-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 14px 48px 6px rgba(0, 0, 0, 0.12);
+  transform-origin: 0 0;
+}
+
+.cq-stage img,
+.cq-stage video {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: auto;
+  bottom: auto;
+  display: block;
+  height: auto;
+  max-width: none;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: fill;
+}
+
+.cq-stage .cq-base,
+.cq-stage .cq-shell {
+  width: 100%;
+}
+
+.cq-stage .cq-shell {
+  z-index: 1;
+}
+
+.cq-stage .cq-video {
+  object-fit: cover;
+  background: #222;
+}
+
+.cq-view {
+  position: absolute;
+  overflow: hidden;
+}
+
+.cq-scroll {
+  will-change: transform;
+}
+
+.cq-layer {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.cq-layer.is-on {
+  opacity: 1;
+}
+
+.cq-stage > div.cq-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.cq-stage .cq-pop {
+  z-index: 2;
+  transform: translateY(-10px) scale(0.97);
+  transform-origin: 86% 0;
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.cq-stage .cq-pop.is-on {
+  transform: none;
+}
+
+/* The "on" popover lands over the "off" one with no fade, like a switch */
+.cq-stage .cq-pop[data-el="pop-on"] {
+  transition: none;
+}
+
+.cq-stage > .cq-modal {
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.cq-modal img {
+  transform: scale(0.96);
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.cq-modal.is-on img {
+  transform: none;
+}
+
+/* The cursor: an arrow whose tip sits on the point it moves to, with a
+   ripple where it clicks */
+.cq-cursor {
+  position: absolute;
+  left: -9px;
+  top: -6px;
+  z-index: 3;
+  width: 56px;
+  height: 56px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.cq-cursor.is-shown {
+  opacity: 1;
+}
+
+.cq-cursor svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: #fff;
+  stroke: #111;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.3));
+  transform-origin: 16% 11%;
+  transition: transform 0.15s ease;
+}
+
+.cq-cursor.is-click svg {
+  transform: scale(0.86);
+}
+
+.cq-cursor::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 6px;
+  width: 90px;
+  height: 90px;
+  margin: -45px 0 0 -45px;
+  border-radius: 50%;
+  background: rgba(91, 95, 199, 0.4);
+  opacity: 0;
+  transform: scale(0.2);
+  z-index: -1;
+}
+
+.cq-cursor.is-click::after {
+  animation: cq-ripple 0.55s ease-out;
+}
+
+@keyframes cq-ripple {
+  from {
+    opacity: 1;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+/* The live transcript, written a word at a time (copilot.js) */
+.cq-transcript {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #242424;
+  text-align: left;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.cq-line {
+  display: flex;
+  gap: 18px;
+  flex: none;
+  animation: cq-line-in 0.35s ease both;
+}
+
+@keyframes cq-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.cq-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #8764b8;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.cq-avatar[data-who="DF"] {
+  background: #0f6cbd;
+}
+
+.cq-transcript p {
+  margin: 0;
+  font-family: inherit;
+}
+
+.cq-who {
+  margin-bottom: 4px !important;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.cq-who span {
+  margin-left: 8px;
+  color: #616161;
+  font-weight: 400;
+}
+
+.cq-said {
+  font-size: 24px;
+  line-height: 1.45;
+}
+
+.cq-notes {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Without the script: one still of the finished feed */
+.cq-shot .cq-fallback {
+  width: calc(553 / 645 * 100%);
+  height: auto;
+}
+
+.cq-shot--tile .cq-fallback {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(460 / 645 * 100%);
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+
+/* Who answers at each stage, above the stage text */
+.stage-text .copilot-tag {
+  margin: 0 0 8px;
+}
+
+/* Question states: pills in two groups pick the card shown below them */
+.cq-variants {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cq-variant-group[hidden] {
+  display: none;
+}
+
+.cq-variant-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+
+.cq-variant-shot {
+  position: relative;
+}
+
+.cq-variant-shot img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(553 / 645 * 100%);
+  max-height: 88%;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px 2px rgba(0, 0, 0, 0.08);
+  opacity: 0;
+  transform: translate(-50%, calc(-50% + 8px));
+  transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.cq-variant-shot img.is-on {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.cq-variant-text {
+  max-width: 560px;
+  margin: 0;
+}
+
+.cq-variant-text[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cq-scroll,
+  .cq-cursor,
+  .cq-variant-shot img {
+    transition: none !important;
+  }
+}
+
+.cq-variant-group button[aria-pressed="true"] {
+  border-color: var(--color-text);
+  background: var(--color-text);
+  color: var(--color-bg);
+  opacity: 1;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .cq-variant-group button[aria-pressed="false"]:hover {
+    border-color: var(--color-text);
+    opacity: 1;
+  }
+}
+
+/* The live-event clip laid over the stage in a "during" still (Events App) */
+.live-overlay {
+  display: block;
+  border-radius: 4px !important;
+  pointer-events: none;
+  background: #222;
+}
+
+/* Question states: the Published / In review tabs stay above their pills at
+   every width (narrow screens otherwise move tabs below, see .role-tabs) */
+.cq-variants .cq-variant-tabs {
+  order: 0;
+  margin-bottom: 0;
+}
+
+/* Events App, section 03: the attendee / organizer tabs sit above the
+   pills at every width, like a switch, and the selected view's description
+   shows under its reel (.role-panel-text) instead of inside the tabs */
+.tabs-top .story-columns.role-tabs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tabs-top .role-tab-text {
+  display: none;
+}
+
+.tabs-top .role-panel-text {
+  display: block;
+  margin: 16px 0 0;
+  font-size: var(--text-md);
+}
+
+/* Homepage card for Copilot Q&A (copilot.js): a published Q&A feed, cut
+   off by the tile at top and bottom. The middle post is an attendee's
+   question with Copilot's answer in review; when Publish is clicked it
+   changes in place into its published form: rows fold open and shut
+   (grid 0fr ↔ 1fr), so the posts around it move aside smoothly. Sizes
+   follow the tile's width (cqw). */
+.cq-card-demo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  container-type: inline-size;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+}
+
+.cq-feed-col {
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 1.6cqw;
+  width: 76%;
+  /* Parked further down the feed: it scrolls up into place as it fades in,
+     and scrolls on up and away as it fades out */
+  opacity: 0;
+  transform: translateY(16cqw);
+  transition: opacity 0.7s ease, transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.is-in .cq-feed-col {
+  opacity: 1;
+  transform: none;
+}
+
+.is-out .cq-feed-col {
+  opacity: 0;
+  transform: translateY(-16cqw);
+  transition: opacity 0.8s ease 0.1s, transform 1s cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+.cq-post {
+  position: relative;
+  padding: 2.2cqw 2.4cqw;
+  border-radius: 1.2cqw;
+  background: #f5f5f5;
+  box-shadow: 0 0.8cqw 2.4cqw rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  color: #242424;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 1.55cqw;
+  line-height: 1.45;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.cq-post p {
+  margin: 0;
+  font: inherit;
+}
+
+.cq-post-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7cqw;
+  margin-bottom: 0.7cqw;
+}
+
+.cq-post-head b {
+  font-weight: 600;
+}
+
+.cq-post-head > span {
+  color: #616161;
+}
+
+.cq-more {
+  margin-left: auto;
+  color: #616161;
+  letter-spacing: 0.1em;
+}
+
+/* Right end of the header: the Question tag while in review, the ⋯ menu
+   once published, one fading into the other */
+.cq-head-end {
+  display: grid;
+  margin-left: auto;
+  justify-items: end;
+  align-items: center;
+}
+
+.cq-head-end > * {
+  grid-area: 1 / 1;
+  margin: 0;
+  transition: opacity 0.4s ease;
+}
+
+.cq-post--main .cq-head-end .cq-more,
+.is-published .cq-post--main .cq-head-end .cq-chip--tag {
+  opacity: 0;
+}
+
+.is-published .cq-post--main .cq-head-end .cq-more {
+  opacity: 1;
+}
+
+.cq-ava {
+  width: 3cqw;
+  height: 3cqw;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+
+.cq-ava--copilot {
+  border-radius: 0.6cqw;
+  background: #fff;
+  box-shadow: 0 0 0 1px #e6e6e6;
+}
+
+.cq-post-react {
+  display: flex;
+  align-items: center;
+  gap: 0.6cqw;
+  margin-top: 1.1cqw;
+}
+
+.cq-post-react i {
+  width: 1px;
+  height: 2cqw;
+  background: #d1d1d1;
+}
+
+.cq-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4cqw;
+  padding: 0.3cqw 1cqw;
+  border: 1px solid #e0e0e0;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 1.35cqw;
+}
+
+.cq-chip--icon {
+  padding: 0.3cqw 0.6cqw;
+}
+
+.cq-chip--tag {
+  color: #424242;
+}
+
+.cq-post svg {
+  width: 1.5cqw;
+  height: 1.5cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cq-chip--check {
+  padding: 0.3cqw 1.4cqw;
+  color: #5b5fc7;
+  border-color: #c5c7f0;
+}
+
+.cq-link {
+  padding-top: 1.2cqw;
+  color: #5b5fc7;
+  font-weight: 600 !important;
+}
+
+.cq-comment {
+  margin-top: 1.4cqw;
+  padding: 1cqw 1.6cqw;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.6cqw;
+  background: #fff;
+  color: #707070;
+}
+
+.cq-answer {
+  display: flex;
+  gap: 1cqw;
+  margin-top: 1.6cqw;
+}
+
+.cq-answer-main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding-top: 0;
+  transition: padding-top 0.6s var(--ease);
+}
+
+.is-published .cq-answer-main {
+  padding-top: 1.1cqw;
+}
+
+/* Best answer: sits on the top edge of the answer once published */
+.cq-best {
+  position: absolute;
+  left: 2.2cqw;
+  top: 0;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4cqw;
+  padding: 0.15cqw 0.9cqw;
+  border: 1px solid #5b5fc7;
+  border-radius: 999px;
+  background: #fff;
+  color: #5b5fc7;
+  font-size: 1.3cqw;
+  opacity: 0;
+  transform: translateY(0.6cqw) scale(0.9);
+  transform-origin: left center;
+  transition: opacity 0.4s ease 0.25s, transform 0.5s var(--ease) 0.25s;
+}
+
+.is-published .cq-best {
+  opacity: 1;
+  transform: none;
+}
+
+/* The answer: a blue-to-purple frame in review (a layer that fades away),
+   a plain one once published */
+.cq-answer-box {
+  position: relative;
+  padding: 1.3cqw 1.8cqw;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.8cqw;
+  background: #fafafa;
+}
+
+.cq-answer-box::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 2px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #5b9cf5, #8a5ce0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.is-published .cq-answer-box::before {
+  opacity: 0;
+}
+
+.cq-agent {
+  padding: 0 0.5cqw;
+  border: 1px solid #d1d1d1;
+  border-radius: 0.4cqw;
+  font-size: 1.25cqw;
+}
+
+/* Rows that fold open and shut */
+.cq-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.6s var(--ease), opacity 0.35s ease;
+}
+
+.cq-fold > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.cq-fold--review,
+.is-published .cq-fold--pub {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.is-published .cq-fold--review {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.is-published .cq-fold--pub {
+  transition: grid-template-rows 0.6s var(--ease), opacity 0.45s ease 0.2s;
+}
+
+.cq-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+  padding-top: 1.2cqw;
+}
+
+.cq-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6cqw;
+  padding: 0.55cqw 1.3cqw;
+  border: 1px solid #d1d1d1;
+  border-radius: 0.5cqw;
+  background: #fff;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+}
+
+.is-click .cq-btn--publish {
+  background: #ebebeb;
+}
+
+.cq-thumb {
+  display: inline-flex;
+  color: #616161;
+}
+
+.cq-thumb--down svg {
+  transform: rotate(180deg);
+}
+
+/* The cursor glides in from the lower right to Publish (copilot.js places it) */
+.cq-card-cursor {
+  position: absolute;
+  left: var(--cx, 20%);
+  top: var(--cy, 80%);
+  z-index: 2;
+  width: 3.2cqw;
+  height: 3.2cqw;
+  margin: -0.5cqw 0 0 -0.6cqw;
+  opacity: 0;
+  transform: translate(22cqw, 12cqw);
+  transition: transform 1.1s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.is-pointing .cq-card-cursor {
+  opacity: 1;
+  transform: none;
+}
+
+.cq-post .cq-card-cursor svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: #fff;
+  stroke: #111;
+  stroke-width: 1.4;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+  transform-origin: 16% 11%;
+  transition: transform 0.15s ease;
+}
+
+.is-click .cq-card-cursor svg {
+  transform: scale(0.82);
+}
+
+.cq-card-cursor::after {
+  content: "";
+  position: absolute;
+  left: 0.6cqw;
+  top: 0.5cqw;
+  width: 5cqw;
+  height: 5cqw;
+  margin: -2.5cqw 0 0 -2.5cqw;
+  border-radius: 50%;
+  background: rgba(91, 95, 199, 0.35);
+  opacity: 0;
+  z-index: -1;
+}
+
+.is-click .cq-card-cursor::after {
+  animation: cq-ripple 0.55s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cq-feed-col,
+  .cq-fold,
+  .cq-best,
+  .cq-answer-main,
+  .cq-answer-box::before,
+  .cq-card-cursor {
+    transition: none !important;
+  }
+}
+
+/* The real Teams icons in the homepage feed */
+.cq-post .cq-ico {
+  display: block;
+  width: 1.6cqw;
+  height: 1.6cqw;
+}
+
+.cq-post .cq-ico--up {
+  width: 1.45cqw;
+  height: 1.45cqw;
+}
+
+.cq-post .cq-add {
+  display: block;
+  height: 2.5cqw;
+  width: auto;
+}
+
+.cq-post .cq-thumbs {
+  display: block;
+  height: 1.5cqw;
+  width: auto;
+  margin-left: 0.4cqw;
+}
+
+/* Between loops the feed jumps back down out of sight with no animation */
+.cq-card-demo:not(.is-in):not(.is-out) .cq-feed-col {
+  transition: none;
+}
+
+/* Best answer is the real Teams badge */
+.cq-post img.cq-best {
+  top: -0.05cqw;
+  height: 2.2cqw;
+  width: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+/* Every pill in a reactions row is the same height (the check pill too) */
+.cq-post-react .cq-chip {
+  box-sizing: border-box;
+  height: 2.5cqw;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* The Copilot icon brings its own rounded tile and outline */
+.cq-post .cq-ava--copilot {
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  object-fit: contain;
+}
+
+/* Tighter sides on the reaction pills, as in Teams */
+.cq-post-react .cq-chip {
+  gap: 0.3cqw;
+  padding-left: 0.6cqw;
+  padding-right: 0.7cqw;
+}
+
+.cq-post-react .cq-chip--check {
+  padding-left: 1.1cqw;
+  padding-right: 1.1cqw;
+}
+
+.case-meta-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.case-meta-link:hover {
+  text-decoration: none;
+}
